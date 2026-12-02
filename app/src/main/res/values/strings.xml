@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">实时字幕</string>
+    <string name="hint_config">请先在设置中选择识别语言；如需翻译请填写 DeepSeek Key</string>
+    <string name="btn_start">开始捕获</string>
+    <string name="btn_stop">停止</string>
+    <string name="btn_settings">设置</string>
+    <string name="label_live">实时识别中…</string>
+    <string name="label_idle">未开始</string>
+</resources>

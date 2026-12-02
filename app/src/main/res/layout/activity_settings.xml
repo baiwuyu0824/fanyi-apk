@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F6F8">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="语音识别（Vosk 离线）"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#202124" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="识别完全在本机进行，无需密钥、不联网、不上传音频。首次使用会下载约 50MB 的离线模型，之后可离线工作。Vosk 是单语种模型，请预先选好视频语言。"
+            android:textColor="#5F6368"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="识别语言"
+            android:textColor="#5F6368"
+            android:textSize="13sp" />
+
+        <Spinner
+            android:id="@+id/spinnerAsrLang"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="翻译目标"
+            android:textColor="#5F6368"
+            android:textSize="13sp" />
+
+        <Spinner
+            android:id="@+id/spinnerTranslate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="翻译（DeepSeek · 可选）"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#202124" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="需把外语译成中文时填写。到 platform.deepseek.com 注册创建 API Key（按量计费）。选「关闭翻译」则全程零密钥、零费用。"
+            android:textColor="#5F6368"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/editDeepseekKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="DeepSeek API Key（sk-...）"
+            android:inputType="textPassword" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="显示悬浮字幕（叠加在视频 App 之上）"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="保存配置" />
+    </LinearLayout>
+</ScrollView>
