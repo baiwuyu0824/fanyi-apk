@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -208,7 +209,7 @@ class SubtitleService : Service() {
 
     private fun updateNotification(status: String) {
         try {
-            android.app.NotificationManagerCompat.from(this)
+            NotificationManagerCompat.from(this)
                 .notify(NOTIFICATION_ID, buildNotification(status))
         } catch (_: SecurityException) {
             // Android 13+ 未授予通知权限时忽略
