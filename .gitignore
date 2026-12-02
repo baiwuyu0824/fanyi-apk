@@ -1,5 +1,6 @@
 token.txt
 push.log
+push-cached.log
 *.apk
 .gradle/
 build/
