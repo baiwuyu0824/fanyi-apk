@@ -1,0 +1,3 @@
+# 强制 shell 脚本用 LF，避免 Linux 云编译机上 gradlew 出现 bad interpreter
+gradlew text eol=lf
+*.sh text eol=lf
