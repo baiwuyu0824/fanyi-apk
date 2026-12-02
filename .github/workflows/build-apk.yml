@@ -25,7 +25,25 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: 编译 Debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: |
+          set +e
+          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build_output.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          echo "BUILD_EXIT_CODE=$EXIT_CODE" >> "$GITHUB_ENV"
+          exit $EXIT_CODE
+
+      - name: 失败时输出错误摘要
+        if: failure()
+        run: |
+          echo "## 编译失败诊断" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep -n -i -E "FAILURE:|What went wrong|error:|Could not|Execution failed|Caused by:|SDK location|not found|Unsupported|incompatible" build_output.log | head -60 >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "### 日志末尾 80 行" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -80 build_output.log >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: 上传 APK 产物
         uses: actions/upload-artifact@v4
